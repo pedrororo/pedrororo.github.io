@@ -1,77 +1,234 @@
 <!DOCTYPE html>
+<!--
+  Home page of pedrororo.github.io. One file, inline CSS, no build step, no external requests.
+  The Jobs Index numbers are rounded down on purpose and match the CV, the LinkedIn profile and
+  the GitHub profile README. Change them in all of those places together.
+-->
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pedro A. A. Silva - Data Engineer</title>
-    <!-- Font Awesome Icons [[1]] -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        /* Basic responsive styling */
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-        .container { display: flex; flex-wrap: wrap; gap: 40px; }
-        .main-content { flex: 3; }
-        .sidebar { flex: 1; }
-        img.profile { 
-            width: 200px; 
-            border-radius: 50%;
-            margin-bottom: 20px;
-            border: 3px solid #ddd;
-        }
-        /* Add more styling based on your preferences */
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedro A. A. Silva — Data Engineer</title>
+<meta name="description" content="Data Engineer. I build data pipelines that run every day without anyone watching them, like the Jobs Index: 1M+ open jobs from 30K+ companies.">
+<link rel="canonical" href="https://pedrororo.github.io/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pedro A. A. Silva — Data Engineer">
+<meta property="og:description" content="I build data pipelines that run every day without anyone watching them. Jobs Index: 1M+ open jobs from 30K+ companies, rebuilt every day.">
+<meta property="og:url" content="https://pedrororo.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a4fd1'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='38' font-weight='700' text-anchor='middle' fill='white'%3EP%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Pedro A. A. Silva",
+  "alternateName": "Pedro André Arroyo Silva",
+  "jobTitle": "Data Engineer",
+  "url": "https://pedrororo.github.io/",
+  "sameAs": [
+    "https://github.com/pedrororo",
+    "https://www.linkedin.com/in/pedro-andre-arroyo-silva/"
+  ]
+}
+</script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #fafaf8;
+    --fg: #1d1c1a;
+    --muted: #5b5954;
+    --line: #e3e0da;
+    --card: #ffffff;
+    --chip: #f3f1ec;
+    --accent: #1a4fd1;
+    --on-accent: #ffffff;
+    --ok: #1a7f4b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111315;
+      --fg: #ecebe8;
+      --muted: #a4a29c;
+      --line: #2b2e32;
+      --card: #181a1d;
+      --chip: #1f2226;
+      --accent: #8ab4ff;
+      --on-accent: #0b1220;
+      --ok: #4cc38a;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main {
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: clamp(1.75rem, 6vw, 4rem) 1.25rem 3.5rem;
+  }
+  h1, h2, p, ul { margin: 0; }
+  p { text-wrap: pretty; }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  /* Header */
+  .hero { display: flex; align-items: center; gap: 1.5rem; }
+  .avatar {
+    flex: none;
+    width: 7rem;
+    height: 7rem;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 8%;
+    background: var(--chip);
+    border: 1px solid var(--line);
+  }
+  h1 { font-size: clamp(1.75rem, 5.5vw, 2.375rem); line-height: 1.15; letter-spacing: -0.015em; text-wrap: balance; }
+  .titleline { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.75rem; margin-top: 0.25rem; }
+  .role { font-size: 1.2rem; font-weight: 600; color: var(--accent); }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.1rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ok); }
+  .meta { margin-top: 0.4rem; font-size: 0.95rem; color: var(--muted); }
+  .meta + .meta { margin-top: 0.15rem; }
+  .nw { white-space: nowrap; }
+
+  /* Pitch */
+  .pitch { max-width: 34rem; margin-top: 2.25rem; font-size: clamp(1.3rem, 3.8vw, 1.7rem); line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; text-wrap: balance; }
+  .lede { max-width: 38rem; margin-top: 0.9rem; }
+
+  /* Featured project */
+  .panel { margin-top: 2.5rem; padding: 1.5rem; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .panel h2 { margin-top: 0.25rem; font-size: 1.6rem; line-height: 1.2; }
+  .panel .text { margin-top: 0.75rem; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .stats li { padding: 0.8rem 0.5rem; border-radius: 12px; background: var(--chip); text-align: center; }
+  .stats .n { display: block; font-size: 1.5rem; line-height: 1.1; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stats .l { display: block; margin-top: 0.3rem; font-size: 0.8rem; line-height: 1.25; color: var(--muted); }
+  .panel .note { margin-top: 1.25rem; color: var(--muted); font-size: 0.95rem; }
+
+  /* Buttons */
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .btn.primary { background: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { background: var(--accent); filter: brightness(1.12); }
+
+  /* Other sections */
+  .section { margin-top: 2.5rem; }
+  .section h2 { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .card {
+    display: block;
+    margin-top: 0.75rem;
+    padding: 1rem 1.25rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .card strong { display: block; font-size: 1.05rem; color: var(--accent); }
+  .card span { display: block; margin-top: 0.25rem; color: var(--muted); }
+  .card:hover { border-color: var(--accent); }
+  .section .text { margin-top: 0.75rem; max-width: 38rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .btn, .card { transition: background-color 0.15s, border-color 0.15s, filter 0.15s; }
+  }
+
+  @media (max-width: 700px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats li:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .hero { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .avatar { width: 5.5rem; height: 5.5rem; }
+    .panel { padding: 1.15rem; }
+    .actions .btn { flex: 1 1 auto; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <img src="images/profile.jpeg" alt="Profile Photo" class="profile">
-        <h1>Pedro A. A. Silva</h1>
-        <p>Data Engineer & Machine Learning Specialist</p>
-        
-        <!-- Social Links [[6]] -->
-        <nav>
-            <a href="https://linkedin.com/in/your-profile" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="https://github.com/your-profile" target="_blank"><i class="fab fa-github"></i></a>
-            <a href="mailto:arroyo.andre@gmail.com"><i class="fas fa-envelope"></i></a>
-        </nav>
-    </header>
+<main>
 
-    <div class="container">
-        <div class="main-content">
-            <section>
-                <h2>About Me</h2>
-                <p>Ph.D.-level Data Engineer blending 10+ years of mathematical computer engineering...</p>
-            </section>
-
-            <section>
-                <h2>Experience</h2>
-                <h3>Data Engineer - Artemis Smart Data (2024–Present)</h3>
-                <p>Designed cloud-native ELT pipelines using AWS and Databricks...</p>
-            </section>
-        </div>
-
-        <div class="sidebar">
-            <section>
-                <h3>Skills</h3>
-                <ul>
-                    <li>AWS/GCP</li>
-                    <li>Python/PySpark</li>
-                    <li>NLP/LLMs</li>
-                    <li>GDPR Compliance</li>
-                </ul>
-            </section>
-        </div>
+  <header class="hero">
+    <img class="avatar" src="images/profile.jpeg" width="112" height="112" alt="Portrait of Pedro A. A. Silva">
+    <div>
+      <h1>Pedro A. A. Silva</h1>
+      <div class="titleline">
+        <p class="role">Data Engineer</p>
+        <span class="badge">Open to work</span>
+      </div>
+      <p class="meta">Python, SQL, PySpark, Databricks, dbt · <span class="nw">PhD in Computational Modeling</span></p>
+      <p class="meta">Juiz de Fora, MG, Brazil · Remote, <span class="nw">U.S./EU time-zone overlap</span></p>
     </div>
+  </header>
 
-    <footer>
-        <p>&copy; 2025 Pedro Silva</p>
-    </footer>
+  <p class="pitch">I build data pipelines that run every day without anyone watching them.</p>
+  <p class="lede">I collect messy data from many sources, clean and enrich it, keep its history, check its quality, and publish something people can use. I spent two years running production ELT on Databricks, Delta Lake and AWS for multiple clients. Before data engineering I did a PhD and a postdoc in computational modeling, simulating heart tissue with large numerical models.</p>
+
+  <section class="panel" aria-labelledby="jobs-index">
+    <p class="eyebrow">Featured project</p>
+    <h2 id="jobs-index">Jobs Index</h2>
+    <p class="text">A job-market data platform I designed and run on my own. It collects public job postings (tech and non-tech; remote, hybrid and on-site; Europe, US, LATAM and Brazil), tracks each posting over time, and publishes a free, searchable site, rebuilt every day.</p>
+    <ul class="stats" role="list">
+      <li><span class="n">1M+</span><span class="l">open jobs</span></li>
+      <li><span class="n">30K+</span><span class="l">companies</span></li>
+      <li><span class="n">11,000+</span><span class="l">career boards and feeds</span></li>
+      <li><span class="n">50+</span><span class="l">sources</span></li>
+      <li><span class="n">500+</span><span class="l">automated tests</span></li>
+    </ul>
+    <p class="note">The case study covers the architecture, the design trade-offs, what failed and how I fixed it, and a runnable sample on fake data.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://pedrororo.github.io/remote-jobs-index/">Open the live site</a>
+      <a class="btn" href="https://github.com/pedrororo/jobs-index-showcase">Read the case study</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="also-public">
+    <h2 id="also-public">Also public</h2>
+    <a class="card" href="https://github.com/pedrororo/de-incident-lab">
+      <strong>de-incident-lab</strong>
+      <span>A laptop-sized lab with 19 realistic production incidents in a Kafka, Spark and Airflow pipeline over job-posting data. For each one: reproduce it, diagnose it, fix it, and add the guardrail test that would have caught it.</span>
+    </a>
+  </section>
+
+  <section class="section" aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <p class="text">Open to remote Data Engineer roles, including contractor work. Happy to talk about data pipelines, lakehouses or the job market.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://www.linkedin.com/in/pedro-andre-arroyo-silva/">LinkedIn</a>
+      <a class="btn" href="https://github.com/pedrororo">GitHub</a>
+    </div>
+  </section>
+
+</main>
 </body>
 </html>
