@@ -1,6 +1,6 @@
 # pedrororo.github.io
 
-The personal site of Pedro A. A. Silva, Data Engineer: **https://pedrororo.github.io/**
+The personal site of Pedro A. A. Silva, Data Engineer and Analytics Engineer: **https://pedrororo.github.io/**
 
 One static page, no build step: who I am, the Jobs Index project, my other public work and how to
 reach me.
@@ -20,5 +20,6 @@ python3 -m http.server 8000    # then open http://localhost:8000
 Everything is in `index.html` (CSS included); the photo is `images/profile.jpeg`. GitHub Pages
 serves the `main` branch, so a push to `main` is live within a minute or two.
 
-Keep the numbers on the page the same as on the CV and LinkedIn (1.3M+ open jobs, 30K+ companies,
-24 incidents).
+Keep the numbers on the page the same as on the CV, LinkedIn and the GitHub profile. The dated
+values behind them are in the case study's
+[Numbers](https://github.com/pedrororo/jobs-index-showcase#numbers) table.
